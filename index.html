@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator registracije auta Srbija</title>
+<style>
+body {font-family: Arial; margin:0; background:#f5f5f5; color:#222;}
+header {background:#111; color:#fff; padding:15px; text-align:center;}
+.container {max-width:1000px; margin:auto; padding:20px;}
+.card {background:#fff; padding:20px; margin-bottom:20px; border-radius:10px;}
+input, select {width:100%; padding:10px; margin:8px 0;}
+button {width:100%; padding:12px; background:#111; color:#fff; border:0;}
+.ad {background:#ddd; padding:15px; text-align:center; margin:15px 0;}
+nav a {margin-right:10px; color:#0066cc; text-decoration:none;}
+section {margin-top:30px;}
+</style>
+</head>
+<body>
+
+<header>🚗 Kalkulator registracije auta - Srbija</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Kalkulator troškova registracije</h2>
+
+<label>CCM</label>
+<input id="ccm">
+
+<label>kW</label>
+<input id="kw">
+
+<label>Godina</label>
+<input id="year">
+
+<label>Euro norma</label>
+<select id="euro">
+<option value="6">Euro 6</option>
+<option value="5">Euro 5</option>
+<option value="4">Euro 4</option>
+<option value="3">Euro 3</option>
+</select>
+
+<button onclick="calc()">Izračunaj</button>
+
+<h3 id="res"></h3>
+</div>
+
+<div class="ad">AD SPACE</div>
+
+<nav>
+<a href="#cena">Cena</a>
+<a href="#porez">Porez</a>
+<a href="#eko">Eko</a>
+<a href="#troskovi">Troškovi</a>
+<a href="#gorivo">Gorivo</a>
+</nav>
+
+<section id="cena" class="card">
+<h2>Cena registracije</h2>
+<p>Osiguranje + tehnički + porez + takse.</p>
+</section>
+
+<section id="porez" class="card">
+<h2>Porez na vozila</h2>
+<p>Zavisi od zapremine motora.</p>
+</section>
+
+<section id="eko" class="card">
+<h2>Eko takse</h2>
+<p>Euro norma utiče na cenu.</p>
+</section>
+
+<section id="troskovi" class="card">
+<h2>Godišnji troškovi</h2>
+<p>800€ - 2000€ godišnje.</p>
+</section>
+
+<section id="gorivo" class="card">
+<h2>Benzin vs dizel</h2>
+<p>Dizel manje troši, benzin jeftiniji za održavanje.</p>
+</section>
+
+</div>
+
+<script>
+function calc(){
+let ccm=+document.getElementById("ccm").value;
+let kw=+document.getElementById("kw").value;
+let year=+document.getElementById("year").value;
+let euro=+document.getElementById("euro").value;
+
+let age=2026-year;
+let f=age<6?1:age<10?1.2:age<15?1.5:2;
+
+let motor=0.5*(ccm/100)*f;
+let osig=20+(kw/5);
+let tech=35+(kw*0.1);
+let eco=euro==6?10:euro==5?20:euro==4?35:50;
+
+let total=motor+osig+tech+eco;
+
+document.getElementById("res").innerHTML="UKUPNO: "+total.toFixed(2)+" €";
+}
+</script>
+
+</body>
+</html>
